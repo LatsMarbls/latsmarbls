@@ -6,7 +6,7 @@ import HeroResponsePanel from "./HeroResponsePanel";
 export default function HeroStack({ profile, meta, responseArtifact, resumeHref }) {
   return (
     <section id="top" className="relative overflow-hidden pt-[68px]" data-build="hero">
-      <div className="pointer-events-none absolute inset-0 blueprint opacity-70" aria-hidden="true" />
+      
       <div className="shell relative pb-16 pt-14 md:pb-24 md:pt-24">
         <p data-build="eyebrow" className="label flex items-center gap-3">
           <span className="text-accent">01</span>
@@ -38,18 +38,11 @@ export default function HeroStack({ profile, meta, responseArtifact, resumeHref 
           <div className="lg:col-span-6">
             <div data-build="actions" className="flex flex-wrap items-center gap-3">
               <a
-                href={`mailto:${profile.email}`}
-                className="focus-ring group inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-night transition-colors hover:bg-accentdim"
+                href="#contact"
+                className="focus-ring group inline-flex min-h-[42px] items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[13px] text-night transition-colors hover:bg-accentdim"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Say hello
-              </a>
-              <a
-                href={resumeHref}
-                className="focus-ring inline-flex items-center gap-2 border border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-dim transition-colors hover:border-dim hover:text-fg"
-              >
-                <Document className="h-3.5 w-3.5" />
-                Resume
               </a>
             </div>
 
@@ -64,7 +57,7 @@ export default function HeroStack({ profile, meta, responseArtifact, resumeHref 
               ].map(([term, value]) => (
                 <div key={term} className="bg-night px-3 py-4">
                   <dt className="label">{term}</dt>
-                  <dd className="mt-2 font-mono text-[11px] leading-snug text-fg">{value}</dd>
+                  <dd className="mt-2 font-mono text-[12px] leading-snug text-fg [text-wrap:balance]">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -79,13 +72,13 @@ export default function HeroStack({ profile, meta, responseArtifact, resumeHref 
             </div>
             <ul className="divide-y divide-linesoft">
               {[
-                ["Laravel modules across three client projects", "70 / 20 / 10 split"],
+                ["Laravel modules across three client projects", "70% features · 20% security · 10% tests"],
                 ["Security review on every feature", "input, permissions, exposure"],
                 ["PHPUnit coverage before release", "tests alongside the feature"],
               ].map(([line, detail]) => (
                 <li key={line} className="px-4 py-3">
-                  <p className="text-[12.5px] leading-snug text-fg">{line}</p>
-                  <p className="mt-0.5 font-mono text-[10px] text-faint">{detail}</p>
+                  <p className="text-[13px] leading-snug text-fg">{line}</p>
+                  <p className="mt-0.5 font-mono text-[12px] text-faint">{detail}</p>
                 </li>
               ))}
             </ul>
@@ -94,7 +87,7 @@ export default function HeroStack({ profile, meta, responseArtifact, resumeHref 
 
         <a
           href="#skills"
-          className="focus-ring mt-16 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-faint transition-colors hover:text-dim"
+          className="focus-ring mt-16 inline-flex items-center gap-2 font-mono text-[12px]   text-faint transition-colors hover:text-dim"
         >
           <ArrowDown className="h-3.5 w-3.5" />
           Scroll to the work

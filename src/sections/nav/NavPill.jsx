@@ -17,12 +17,12 @@ export default function NavPill({ nav, profile, resumeHref }) {
   return (
     <header className="fixed left-0 right-0 top-4 z-40 px-4" data-build="nav">
       <nav
-        className="mx-auto flex h-[52px] max-w-3xl items-center justify-between rounded-full border border-line bg-panel/80 px-2 pl-4 backdrop-blur-md"
+        className="mx-auto flex h-[52px] max-w-3xl items-center justify-between rounded-[4px] border border-line bg-panel/80 px-2 pl-4 "
         aria-label="Primary"
       >
-        <a href="#top" className="focus-ring flex items-center gap-2 rounded-full">
+        <a href="#top" aria-label="Latrell Marable — home" className="focus-ring flex items-center gap-2 rounded-[4px]">
           <img src="/LM.svg" alt="" className="h-5 w-auto" />
-          <span className="hidden font-mono text-[11px] uppercase tracking-wider text-faint sm:inline">
+          <span className="hidden font-mono text-[12px]   text-faint sm:inline">
             {profile.name}
           </span>
         </a>
@@ -32,7 +32,7 @@ export default function NavPill({ nav, profile, resumeHref }) {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="focus-ring rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-faint transition-colors hover:text-fg"
+              className="focus-ring rounded-[4px] px-3 py-1.5 font-mono text-[12px]   text-faint transition-colors hover:text-fg"
             >
               {item.label}
             </a>
@@ -41,7 +41,7 @@ export default function NavPill({ nav, profile, resumeHref }) {
 
         <a
           href={resumeHref}
-          className="focus-ring hidden items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-night transition-colors hover:bg-accentdim md:inline-flex"
+          className="focus-ring hidden items-center gap-1.5 rounded-[4px] inline-flex min-h-[36px] items-center bg-accent px-3 py-1.5 font-mono text-[13px] text-night transition-colors hover:bg-accentdim md:inline-flex"
         >
           <Document className="h-3 w-3" />
           Resume
@@ -49,7 +49,7 @@ export default function NavPill({ nav, profile, resumeHref }) {
 
         <button
           onClick={() => setOpen(true)}
-          className="focus-ring rounded-full p-2 text-faint md:hidden"
+          className="focus-ring rounded-[4px] p-2 text-faint md:hidden"
           aria-label="Open menu"
         >
           <Menu />
@@ -57,14 +57,14 @@ export default function NavPill({ nav, profile, resumeHref }) {
       </nav>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-night/98 backdrop-blur-lg md:hidden">
+        <div className="fixed inset-0 z-50 bg-night/98  md:hidden">
           <div className="flex h-[68px] items-center justify-between px-5">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-faint">
+            <span className="font-mono text-[12px]   text-faint">
               {profile.name}
             </span>
             <button
               onClick={() => setOpen(false)}
-              className="focus-ring p-2 text-faint"
+              className="focus-ring inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 text-faint"
               aria-label="Close menu"
             >
               <Close />
@@ -76,15 +76,14 @@ export default function NavPill({ nav, profile, resumeHref }) {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setOpen(false)}
-                className="py-3 font-mono text-sm uppercase tracking-wider text-faint transition-colors hover:text-accent"
+                className="py-3 font-mono text-sm   text-faint transition-colors hover:text-accent"
               >
-                <span className="text-accent">{item.index}</span>
-                <span className="ml-3">{item.label}</span>
+                {item.label}
               </a>
             ))}
             <a
               href={resumeHref}
-              className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-night transition-colors hover:bg-accentdim"
+              className="mt-4 inline-flex items-center justify-center gap-2 rounded-[4px] inline-flex min-h-[42px] items-center bg-accent px-4 py-3 font-mono text-[13px] text-night transition-colors hover:bg-accentdim"
             >
               <Document className="h-4 w-4" />
               Resume

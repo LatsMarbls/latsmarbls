@@ -24,7 +24,7 @@ export default function FooterCta({ profile, nav, socials, version }) {
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-faint transition-colors hover:text-dim"
+                    className="inline-flex items-center gap-2 font-mono text-[12px]   text-faint transition-colors hover:text-dim"
                   >
                     {item.label}
                     <ArrowUpRight className="h-3 w-3" />
@@ -34,7 +34,7 @@ export default function FooterCta({ profile, nav, socials, version }) {
             </div>
             <div>
               <p className="label">Meta</p>
-              <div className="mt-4 flex flex-col gap-2 font-mono text-[10px] uppercase tracking-wider text-faint">
+              <div className="mt-4 flex flex-col gap-2 font-mono text-[12px]   text-faint">
                 <span>© {new Date().getFullYear()} {profile.name}</span>
                 <a
                   href={version.releaseUrl}
@@ -60,13 +60,13 @@ export default function FooterCta({ profile, nav, socials, version }) {
         <div className="mt-12 flex items-center justify-between border-t border-line pt-6">
           <a href="#top" className="focus-ring flex items-center gap-3">
             <img src="/LM.svg" alt="" className="h-6 w-auto" />
-            <span className="font-mono text-[10px] uppercase tracking-wider text-faint">
+            <span className="font-mono text-[12px]   text-faint">
               {profile.name} — {profile.role}
             </span>
           </a>
           <a
             href="#top"
-            className="focus-ring inline-flex items-center gap-2 border border-line bg-night px-4 py-2 font-mono text-[10px] uppercase tracking-wider text-faint transition-colors hover:border-accent hover:text-fg"
+            className="focus-ring inline-flex items-center gap-2 border border-line bg-night px-4 py-2 font-mono text-[12px]   text-faint transition-colors hover:border-accent hover:text-fg"
           >
             Back to top
             <ArrowUpRight className="h-3 w-3 -rotate-45" />

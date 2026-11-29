@@ -9,7 +9,7 @@ export default function ContactTerminal({ profile, socials }) {
       <div className="shell py-20 md:py-28">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="border border-line bg-panel/60 p-5 font-mono text-[11px] leading-relaxed">
+            <div className="border border-line bg-panel/60 p-5 font-mono text-[12px] leading-relaxed">
               <p>
                 <span className="text-accent">latrell@portfolio</span>
                 <span className="text-faint">:~$</span> send-email
@@ -69,7 +69,7 @@ export default function ContactTerminal({ profile, socials }) {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href={`mailto:${profile.email}`}
-                className="focus-ring group inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-night transition-colors hover:bg-accentdim"
+                className="focus-ring group inline-flex min-h-[42px] items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[13px] text-night transition-colors hover:bg-accentdim"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Email me
@@ -82,7 +82,7 @@ export default function ContactTerminal({ profile, socials }) {
               </a>
             </div>
 
-            <p className="mt-8 flex items-center gap-2 font-mono text-[11px] text-faint">
+            <p className="mt-8 flex items-center gap-2 font-mono text-[12px] text-faint">
               <Dot />
               {profile.availability}
             </p>

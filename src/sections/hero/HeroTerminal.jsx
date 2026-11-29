@@ -6,11 +6,11 @@ import HeroResponsePanel from "./HeroResponsePanel";
 export default function HeroTerminal({ profile, meta, responseArtifact, resumeHref }) {
   return (
     <section id="top" className="relative overflow-hidden pt-[68px]" data-build="hero">
-      <div className="pointer-events-none absolute inset-0 blueprint opacity-70" aria-hidden="true" />
+      
       <div className="shell relative pb-16 pt-14 md:pb-24 md:pt-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="order-2 lg:order-1 lg:col-span-5">
-            <div className="border border-line bg-panel/60 p-4 font-mono text-[11px] leading-relaxed text-dim">
+            <div className="border border-line bg-panel/60 p-4 font-mono text-[12px] leading-relaxed text-dim">
               <p>
                 <span className="text-accent">latrell@portfolio</span>
                 <span className="text-faint">:~$</span> whoami
@@ -53,18 +53,11 @@ export default function HeroTerminal({ profile, meta, responseArtifact, resumeHr
 
             <div data-build="actions" className="mt-9 flex flex-wrap items-center gap-3">
               <a
-                href={`mailto:${profile.email}`}
-                className="focus-ring group inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-night transition-colors hover:bg-accentdim"
+                href="#contact"
+                className="focus-ring group inline-flex min-h-[42px] items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[13px] text-night transition-colors hover:bg-accentdim"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Say hello
-              </a>
-              <a
-                href={resumeHref}
-                className="focus-ring inline-flex items-center gap-2 border border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-dim transition-colors hover:border-dim hover:text-fg"
-              >
-                <Document className="h-3.5 w-3.5" />
-                Resume
               </a>
             </div>
 
@@ -79,7 +72,7 @@ export default function HeroTerminal({ profile, meta, responseArtifact, resumeHr
               ].map(([term, value]) => (
                 <div key={term} className="bg-night px-4 py-3">
                   <span className="label">{term}</span>
-                  <span className="ml-3 font-mono text-[11px] text-fg">{value}</span>
+                  <span className="ml-3 font-mono text-[12px] text-fg">{value}</span>
                 </div>
               ))}
             </div>
@@ -94,7 +87,7 @@ export default function HeroTerminal({ profile, meta, responseArtifact, resumeHr
 
         <a
           href="#skills"
-          className="focus-ring mt-16 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-faint transition-colors hover:text-dim"
+          className="focus-ring mt-16 inline-flex items-center gap-2 font-mono text-[12px]   text-faint transition-colors hover:text-dim"
         >
           <ArrowDown className="h-3.5 w-3.5" />
           Scroll to the work

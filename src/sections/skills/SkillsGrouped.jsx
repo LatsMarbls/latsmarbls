@@ -14,10 +14,10 @@ export default function SkillsGrouped({ skillGroups, meta }) {
             className="group border-t border-line py-6 first:border-t-0 md:[&:nth-child(-n+2)]:border-t-0"
           >
             <div className="flex items-baseline justify-between gap-4">
-              <h3 className="font-mono text-[11px] uppercase tracking-label text-accent/80">
+              <h3 className="font-mono text-[12px]  tracking-label text-accent/80">
                 {group.category}
               </h3>
-              <span className="font-mono text-[10px] text-faint">
+              <span className="font-mono text-[12px] text-faint">
                 {String(group.items.length).padStart(2, "0")}
               </span>
             </div>
@@ -25,13 +25,13 @@ export default function SkillsGrouped({ skillGroups, meta }) {
               {group.items.map((item) => (
                 <span
                   key={item}
-                  className="border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-dim"
+                  className="border border-line px-2 py-1 font-mono text-[12px]   text-dim"
                 >
                   {item}
                 </span>
               ))}
             </div>
-            <p className="mt-3 text-[12.5px] leading-relaxed text-faint">{group.note}</p>
+            <p className="mt-3 text-[13px] leading-relaxed text-faint">{group.note}</p>
           </Reveal>
         ))}
       </div>

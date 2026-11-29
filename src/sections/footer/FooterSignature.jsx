@@ -10,7 +10,7 @@ export default function FooterSignature({ profile, version }) {
           <h2 className="mt-5 text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1] tracking-[-0.035em] text-fg">
             {profile.name}
           </h2>
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-faint">
+          <p className="mt-2 font-mono text-[12px]   text-faint">
             {profile.role}
           </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-dim">
@@ -21,7 +21,7 @@ export default function FooterSignature({ profile, version }) {
               href={version.releaseUrl}
               target="_blank"
               rel="noreferrer"
-              className="border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-accent transition-colors hover:border-accent"
+              className="border border-line px-3 py-1.5 font-mono text-[12px]   text-accent transition-colors hover:border-accent"
             >
               v{version.appVersion}
             </a>
@@ -29,14 +29,14 @@ export default function FooterSignature({ profile, version }) {
               href={version.legacyUrl}
               target="_blank"
               rel="noreferrer"
-              className="border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-faint transition-colors hover:text-dim"
+              className="border border-line px-3 py-1.5 font-mono text-[12px]   text-faint transition-colors hover:text-dim"
             >
               v1 archive
             </a>
           </div>
           <a
             href="#top"
-            className="focus-ring mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-faint transition-colors hover:text-fg"
+            className="focus-ring mt-8 inline-flex items-center gap-2 font-mono text-[12px]   text-faint transition-colors hover:text-fg"
           >
             Back to top
             <ArrowUpRight className="h-3 w-3 -rotate-45" />

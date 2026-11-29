@@ -1,20 +1,45 @@
 export const projects = [
   {
-    slug: "login-auth",
+    slug: "omnichannel",
     index: "01",
-    title: "Login Auth",
+    title: "Omnichannel",
     summary:
-      "Authentication system on the MERN stack with email verification and password reset through a 6-digit OTP.",
-    highlights: ["Email verification flow", "6-digit OTP password reset", "Token-based sessions"],
-    stack: ["MongoDB", "Express", "React", "Node.js"],
+      "Customer communication platform that unifies messaging channels into one inbox and dashboard, with an AI assistant people can ask about products, orders, or anything else.",
+    highlights: ["Unified inbox", "Multi-channel routing", "AI inquiry assistant", "Real-time messaging"],
+    stack: ["Nuxt", "Vue", "TypeScript", "Tailwind", "Drizzle ORM", "Cloudflare Workers", "D1"],
     repo: "https://github.com/latsmarbls/mern-auth",
     live: "https://login-auth-by4k.vercel.app",
-    image: "/mernAuth.jpg",
+    image: "/omnichannel-login.png",
+    gallery: [
+      { src: "/omnichannel-dashboard.png", caption: "Admin dashboard after signing in." },
+      { src: "/omnichannel-inbox.png", caption: "Unified inbox where messages from every channel land in one queue." },
+      { src: "/omnichannel-inbox-thread.png", caption: "A conversation thread with customer context and AI reply suggestions." },
+      { src: "/omnichannel-customers.png", caption: "Customer records with conversation and order history." },
+      { src: "/omnichannel-projects.png", caption: "Projects module for tracking listings and sales." },
+    ],
+    kind: "Full-stack",
+  },
+  {
+    slug: "hris",
+    index: "02",
+    title: "HRIS",
+    summary:
+      "Human resource information system for employee records, attendance tracking, leave requests and payroll workflows.",
+    highlights: ["Employee records", "Attendance tracking", "Leave requests", "Payroll workflows"],
+    stack: ["Laravel", "Inertia", "Vue", "Tailwind", "SQLite"],
+    repo: "https://github.com/LatsMarbls/HRIS",
+    live: null,
+    image: "/hris-dashboard.png",
+    gallery: [
+      { src: "/hris-employees.png", caption: "Employee directory with departments, positions and contact details." },
+      { src: "/hris-requests.png", caption: "Leave and attendance requests with approval workflow." },
+      { src: "/hris-payrolls.png", caption: "Payroll overview with adjustments and payout configuration." },
+    ],
     kind: "Full-stack",
   },
   {
     slug: "nextjob",
-    index: "02",
+    index: "03",
     title: "NextJob",
     summary:
       "Job listing platform built with Laravel and Livewire, with MySQL behind the listings and application flow.",
@@ -23,11 +48,12 @@ export const projects = [
     repo: "https://github.com/latsmarbls/Joblisting",
     live: null,
     image: "/nextJob.png",
+    gallery: ["/nextJob.png"],
     kind: "Backend",
   },
   {
     slug: "cabi",
-    index: "03",
+    index: "04",
     title: "Cabi",
     summary:
       "Taxi-hailing backend and website built with Laravel and Livewire, with MySQL holding the data layer.",
@@ -36,11 +62,12 @@ export const projects = [
     repo: "https://github.com/latsmarbls/Cabi",
     live: null,
     image: "/cabi.png",
+    gallery: ["/cabi.png"],
     kind: "Backend",
   },
   {
     slug: "story-weaver",
-    index: "04",
+    index: "05",
     title: "Story Weaver",
     summary:
       "Storytelling platform built with React, React Router and Tailwind, generating narratives through the Google Generative AI API.",
@@ -49,11 +76,12 @@ export const projects = [
     repo: "https://github.com/latsmarbls/StoryWeaver",
     live: "https://story-weaver-two.vercel.app",
     image: "/storyWeaver.jpg",
+    gallery: ["/storyWeaver.jpg"],
     kind: "Full-stack",
   },
   {
     slug: "art-curator",
-    index: "05",
+    index: "06",
     title: "Art Curator",
     summary:
       "Art curation platform designed on React, Node.js and Tailwind, with a responsive browsing interface.",
@@ -62,19 +90,7 @@ export const projects = [
     repo: "https://github.com/latsmarbls/curatorArt",
     live: "https://curator-art.vercel.app",
     image: "/curatorArt.jpg",
+    gallery: ["/curatorArt.jpg"],
     kind: "Frontend",
-  },
-  {
-    slug: "saas-landing-page",
-    index: "06",
-    title: "SaaS Landing Page",
-    summary:
-      "Marketing landing page built with React, Framer and Tailwind for a product launch.",
-    highlights: ["Scroll-driven motion with Framer", "Component-driven page build"],
-    stack: ["React", "Framer Motion", "Tailwind"],
-    repo: "https://github.com/latsmarbls/lightsaas-landingpage",
-    live: "https://lightsaas-landingpage-tau.vercel.app",
-    image: "/saasLandingPage.jpg",
-    kind: "Frontend",
-  },
+  }
 ];

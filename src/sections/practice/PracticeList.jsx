@@ -14,13 +14,13 @@ export default function PracticeList({ practices, meta }) {
             className="border-t border-line py-7 first:border-t-0 md:[&:nth-child(-n+2)]:border-t-0"
           >
             <div className="flex gap-4">
-              <span className="mt-1 font-mono text-[10px] text-faint">
+              <span className="mt-1 font-mono text-[12px] text-faint">
                 {meta.index}.{String(i + 1).padStart(2, "0")}
               </span>
               <div>
                 <h3 className="text-lg leading-snug tracking-tight text-fg">{item.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-dim">{item.body}</p>
-                <p className="mt-3 text-[11px] leading-relaxed text-faint">{item.evidence}</p>
+                <p className="mt-3 text-[12px] leading-relaxed text-faint">{item.evidence}</p>
               </div>
             </div>
           </Reveal>

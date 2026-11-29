@@ -5,11 +5,6 @@ import { metaShape, profileShape } from "../propTypes";
 export default function HeroMinimal({ profile, meta, resumeHref }) {
   return (
     <section id="top" className="relative overflow-hidden pt-[68px]" data-build="hero">
-      <div className="pointer-events-none absolute inset-0 blueprint opacity-70" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-accent/[0.05] blur-[120px]"
-        aria-hidden="true"
-      />
       <div className="shell relative flex flex-col items-center pb-20 pt-20 text-center md:pb-28 md:pt-28">
         <p data-build="eyebrow" className="label flex items-center gap-3">
           <span className="text-accent">01</span>
@@ -35,18 +30,11 @@ export default function HeroMinimal({ profile, meta, resumeHref }) {
 
         <div data-build="actions" className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
-            href={`mailto:${profile.email}`}
-            className="focus-ring group inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-night transition-colors hover:bg-accentdim"
+            href="#contact"
+            className="focus-ring group inline-flex min-h-[42px] items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[13px] text-night transition-colors hover:bg-accentdim"
           >
             <Mail className="h-3.5 w-3.5" />
             Say hello
-          </a>
-          <a
-            href={resumeHref}
-            className="focus-ring inline-flex items-center gap-2 border border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-dim transition-colors hover:border-dim hover:text-fg"
-          >
-            <Document className="h-3.5 w-3.5" />
-            Resume
           </a>
         </div>
 
@@ -61,14 +49,14 @@ export default function HeroMinimal({ profile, meta, resumeHref }) {
           ].map(([term, value]) => (
             <div key={term} className="bg-night px-5 py-4 text-center">
               <dt className="label">{term}</dt>
-              <dd className="mt-2 font-mono text-[11px] leading-snug text-fg">{value}</dd>
+              <dd className="mt-2 font-mono text-[12px] leading-snug text-fg [text-wrap:balance]">{value}</dd>
             </div>
           ))}
         </div>
 
         <a
           href="#skills"
-          className="focus-ring mt-16 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-faint transition-colors hover:text-dim"
+          className="focus-ring mt-16 inline-flex items-center gap-2 font-mono text-[12px]   text-faint transition-colors hover:text-dim"
         >
           <ArrowDown className="h-3.5 w-3.5" />
           Scroll to the work

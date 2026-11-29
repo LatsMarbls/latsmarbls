@@ -8,7 +8,7 @@ export default function FooterMinimal({ profile, version }) {
         <a href="#top" className="focus-ring flex items-center gap-3">
           <img src="/LM.svg" alt="" className="h-6 w-auto" />
         </a>
-        <p className="font-mono text-[10px] uppercase tracking-wider text-faint">
+        <p className="font-mono text-[12px]   text-faint">
           © {new Date().getFullYear()} {profile.name} — {profile.role}
         </p>
         <div className="flex items-center gap-4">
@@ -16,14 +16,14 @@ export default function FooterMinimal({ profile, version }) {
             href={version.releaseUrl}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-[10px] uppercase tracking-wider text-accent transition-colors hover:text-accentdim"
+            className="font-mono text-[12px]   text-accent transition-colors hover:text-accentdim"
           >
             v{version.appVersion}
           </a>
           <span className="text-line">·</span>
           <a
             href="#top"
-            className="focus-ring inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-faint transition-colors hover:text-fg"
+            className="focus-ring inline-flex items-center gap-1 font-mono text-[12px]   text-faint transition-colors hover:text-fg"
           >
             Back to top
             <ArrowUpRight className="h-3 w-3 -rotate-45" />

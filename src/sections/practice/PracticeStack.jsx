@@ -14,13 +14,13 @@ export default function PracticeStack({ practices, meta }) {
             className="border-b border-linesoft p-5 last:border-b-0"
           >
             <div className="flex items-baseline gap-4">
-              <span className="font-mono text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-none text-line">
+              <span className="w-12 shrink-0 font-mono text-[12px] leading-none text-faint">
                 {meta.index}.{String(i + 1).padStart(2, "0")}
               </span>
               <div className="flex-1">
-                <h3 className="text-lg leading-snug tracking-tight text-fg">{item.title}</h3>
-                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-dim">{item.body}</p>
-                <p className="mt-3 text-[11px] leading-relaxed text-faint">{item.evidence}</p>
+                <h3 className="text-[17px] leading-snug tracking-tight text-fg">{item.title}</h3>
+                <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-dim">{item.body}</p>
+                <p className="mt-3 text-[12px] leading-relaxed text-faint">{item.evidence}</p>
               </div>
             </div>
           </Reveal>

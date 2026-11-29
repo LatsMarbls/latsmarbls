@@ -29,7 +29,7 @@ export default function ContactCentered({ profile, socials }) {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a
             href={`mailto:${profile.email}`}
-            className="focus-ring group inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-night transition-colors hover:bg-accentdim"
+            className="focus-ring group inline-flex min-h-[42px] items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[13px] text-night transition-colors hover:bg-accentdim"
           >
             <Mail className="h-3.5 w-3.5" />
             Email me
@@ -42,7 +42,7 @@ export default function ContactCentered({ profile, socials }) {
           </a>
         </div>
 
-        <p className="mt-8 flex items-center gap-2 font-mono text-[11px] text-faint">
+        <p className="mt-8 flex items-center gap-2 font-mono text-[12px] text-faint">
           <Dot />
           {profile.availability}
         </p>
@@ -54,7 +54,7 @@ export default function ContactCentered({ profile, socials }) {
               href={item.href}
               target="_blank"
               rel="noreferrer noopener"
-              className="focus-ring group flex items-center justify-center gap-2 border border-line px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-dim transition-colors hover:border-dim hover:text-fg"
+              className="focus-ring group flex items-center justify-center gap-2 border border-line px-4 py-3 font-mono text-[12px]   text-dim transition-colors hover:border-dim hover:text-fg"
             >
               {item.label}
               <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
@@ -64,7 +64,7 @@ export default function ContactCentered({ profile, socials }) {
 
         <div className="mt-8 border border-line px-5 py-3">
           <p className="label">Based in</p>
-          <p className="mt-1 font-mono text-[11px] text-dim">{profile.location}</p>
+          <p className="mt-1 font-mono text-[12px] text-dim">{profile.location}</p>
         </div>
       </div>
     </section>

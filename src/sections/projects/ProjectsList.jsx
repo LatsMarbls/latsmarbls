@@ -4,24 +4,27 @@ import Reveal from "../../ui/Reveal";
 import { Section } from "../../ui/Section";
 import { projectShape, sectionMetaShape } from "../propTypes";
 
-export default function ProjectsList({ projects, meta }) {
+export default function ProjectsList({ projects, meta, onSelect }) {
   return (
     <Section id="projects" index={meta.index} label={meta.label} title={meta.title} description={meta.description}>
       <div>
-        {projects.map((project, i) => (
+        {projects.map((project, i) => {
+          const modal = project.slug === "omnichannel" || project.slug === "hris";
+          return (
           <Reveal
             key={project.slug}
             delay={Math.min(i, 4) * 40}
-            className="group relative border-t border-line first:border-t-0"
+            className={`group relative ${modal ? "cursor-pointer" : ""} border-t border-line first:border-t-0`}
+            onClick={modal ? () => onSelect(project) : undefined}
           >
             <div className="grid gap-4 py-7 md:grid-cols-12 md:items-baseline md:gap-6">
               <div className="flex items-baseline gap-4 md:col-span-4">
-                <span className="font-mono text-[10px] text-faint">{project.index}</span>
+                <span className="font-mono text-[12px] text-faint">{project.index}</span>
                 <div>
                   <h3 className="text-xl leading-tight tracking-tight text-fg transition-colors group-hover:text-accent md:text-2xl">
                     {project.title}
                   </h3>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-faint">
+                  <p className="mt-1 font-mono text-[12px]   text-faint">
                     {project.kind}
                   </p>
                 </div>
@@ -29,7 +32,7 @@ export default function ProjectsList({ projects, meta }) {
 
               <div className="md:col-span-5">
                 <p className="text-[13px] leading-relaxed text-dim">{project.summary}</p>
-                <p className="mt-2 font-mono text-[10px] leading-relaxed text-faint">
+                <p className="mt-2 font-mono text-[12px] leading-relaxed text-faint">
                   {project.stack.join("  /  ")}
                 </p>
               </div>
@@ -37,9 +40,10 @@ export default function ProjectsList({ projects, meta }) {
               <div className="flex items-center gap-2 md:col-span-3 md:justify-end">
                 <a
                   href={project.repo}
+                  onClick={(e) => e.stopPropagation()}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="focus-ring inline-flex w-[86px] items-center justify-center gap-1.5 border border-line px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-dim transition-colors hover:border-dim hover:text-fg"
+                  className="focus-ring inline-flex w-[86px] items-center justify-center gap-1.5 border border-line px-2.5 py-1.5 font-mono text-[12px]   text-dim transition-colors hover:border-dim hover:text-fg"
                 >
                   <Github className="h-3 w-3" />
                   Code
@@ -47,15 +51,16 @@ export default function ProjectsList({ projects, meta }) {
                 {project.live ? (
                   <a
                     href={project.live}
+                    onClick={(e) => e.stopPropagation()}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="focus-ring inline-flex w-[86px] items-center justify-center gap-1.5 border border-line px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-dim transition-colors hover:border-accent/50 hover:text-accent"
+                    className="focus-ring inline-flex w-[86px] items-center justify-center gap-1.5 border border-line px-2.5 py-1.5 font-mono text-[12px]   text-dim transition-colors hover:border-accent/50 hover:text-accent"
                   >
                     <ArrowUpRight className="h-3 w-3" />
                     Live
                   </a>
                 ) : (
-                  <span className="inline-flex w-[86px] items-center justify-center border border-linesoft px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-faint/60">
+                  <span className="inline-flex w-[86px] items-center justify-center border border-line px-2.5 py-1.5 font-mono text-[12px]   text-faint/60">
                     No demo
                   </span>
                 )}
@@ -74,7 +79,7 @@ export default function ProjectsList({ projects, meta }) {
               />
             </div>
           </Reveal>
-        ))}
+        )})}
       </div>
     </Section>
   );
@@ -83,4 +88,5 @@ export default function ProjectsList({ projects, meta }) {
 ProjectsList.propTypes = {
   projects: PropTypes.arrayOf(projectShape).isRequired,
   meta: sectionMetaShape.isRequired,
+  onSelect: PropTypes.func,
 };

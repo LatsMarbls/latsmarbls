@@ -78,6 +78,12 @@ export const projectShape = PropTypes.shape({
   repo: PropTypes.string,
   live: PropTypes.string,
   image: PropTypes.string,
+  gallery: PropTypes.arrayOf(
+    PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.shape({ src: PropTypes.string, caption: PropTypes.string }),
+    ])
+  ),
   kind: PropTypes.string,
 });
 

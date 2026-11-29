@@ -15,6 +15,22 @@ export function ArrowUpRight({ className = "h-3.5 w-3.5" }) {
   );
 }
 
+export function ArrowLeft({ className = "h-4 w-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+      <path d="m15 18-6-6 6-6" />
+    </svg>
+  );
+}
+
+export function ArrowRight({ className = "h-4 w-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  );
+}
+
 export function ArrowDown({ className = "h-4 w-4" }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
@@ -57,6 +73,10 @@ export function Close({ className = "h-4 w-4" }) {
       <path d="M18 6 6 18" />
     </svg>
   );
+}
+
+export function X(props) {
+  return <Close {...props} />;
 }
 
 export function Document({ className = "h-4 w-4" }) {

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latrell Marable — OG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1200px; height: 630px; }
+    body {
+      background: #080A09;
+      color: #F2F0EA;
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      display: flex;
+      padding: 72px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(to right, rgba(242,240,234,0.045) 0 1px, transparent 1px calc(100% / 12)),
+        repeating-linear-gradient(to bottom, rgba(242,240,234,0.025) 0 1px, transparent 1px calc(100% / 12));
+    }
+    .mark {
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 520px;
+      height: 520px;
+      opacity: 0.035;
+      background-image: url("Logo.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: right top;
+      pointer-events: none;
+    }
+    .mark-name {
+      position: absolute;
+      left: -20px;
+      bottom: -10px;
+      width: 540px;
+      height: 90px;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 180' overflow='visible'%3E%3Ctext x='20' y='55%25' text-anchor='start' dominant-baseline='middle' font-family='Instrument%20Sans,system-ui' font-weight='900' font-size='120' fill='none' stroke='%23F2F0EA' stroke-width='2.4' stroke-linejoin='round'%3ELatrell%20Marable%3C/text%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      pointer-events: none;
+    }
+    main { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+    .top { display: flex; align-items: center; gap: 14px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #D97B50; }
+    .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 16px; color: #78877D; letter-spacing: 0; }
+    h1 { font-size: 92px; line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; margin-top: 18px; }
+    h1 span { color: #D97B50; }
+    .tagline { font-size: 26px; line-height: 1.35; color: #9FA59A; margin-top: 28px; max-width: 620px; }
+    .bottom { display: flex; align-items: flex-end; justify-content: space-between; }
+    .code {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #9FA59A;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(242,240,234,0.12);
+      border-radius: 8px;
+      padding: 22px 26px;
+      width: 420px;
+    }
+    .code .k { color: #D97B50; }
+    .code .s { color: #F2F0EA; }
+    .status {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 15px;
+      color: #080A09;
+      background: #D97B50;
+      padding: 10px 16px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="mark" aria-hidden="true"></div>
+  <div class="mark-name" aria-hidden="true"></div>
+  <main>
+    <div>
+      <div class="top">
+        <div class="dot"></div>
+        <span class="eyebrow">Backend Developer · Philippines</span>
+      </div>
+      <h1>Latrell<br/><span>Marable</span></h1>
+      <p class="tagline">&ldquo;Let's make ideas into reality.&rdquo;</p>
+    </div>
+    <div class="bottom">
+      <div class="code">
+        <span class="k">GET</span> <span class="s">/api/v1/me</span><br/>
+        &nbsp;&nbsp;<span class="k">role:</span> <span class="s">"Backend Developer"</span><br/>
+        &nbsp;&nbsp;<span class="k">focus:</span> [<span class="s">"Laravel"</span>, <span class="s">"security"</span>, <span class="s">"testing"</span>]<br/>
+        &nbsp;&nbsp;<span class="k">status:</span> <span class="s">"open_to_work"</span>
+      </div>
+      <div class="status">latsmarbls.vercel.app</div>
+    </div>
+  </main>
+</body>
+</html>

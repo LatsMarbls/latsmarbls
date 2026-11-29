@@ -23,10 +23,10 @@ export default function FooterGrid({ profile, nav, socials, version }) {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-faint transition-colors hover:text-dim"
+                  className="inline-flex items-center gap-2 font-mono text-[12px]   text-faint transition-colors hover:text-dim"
                 >
                   {item.label}
-                  <span className="font-mono text-[10px] text-faint/70" aria-hidden="true">
+                  <span className="font-mono text-[12px] text-faint/70" aria-hidden="true">
                     ↓
                   </span>
                 </a>
@@ -43,7 +43,7 @@ export default function FooterGrid({ profile, nav, socials, version }) {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-faint transition-colors hover:text-dim"
+                  className="inline-flex items-center gap-2 font-mono text-[12px]   text-faint transition-colors hover:text-dim"
                 >
                   {item.label}
                   <ArrowUpRight className="h-3 w-3" />
@@ -54,7 +54,7 @@ export default function FooterGrid({ profile, nav, socials, version }) {
 
           <div>
             <p className="label">Meta</p>
-            <div className="mt-4 flex flex-col gap-2 font-mono text-[10px] uppercase tracking-wider text-faint">
+            <div className="mt-4 flex flex-col gap-2 font-mono text-[12px]   text-faint">
               <span>© {new Date().getFullYear()} {profile.name}</span>
               <a
                 href={version.releaseUrl}
@@ -77,12 +77,12 @@ export default function FooterGrid({ profile, nav, socials, version }) {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-faint">
+          <span className="font-mono text-[12px]   text-faint">
             {profile.name} — {profile.role}
           </span>
           <a
             href="#top"
-            className="focus-ring inline-flex items-center gap-2 border border-line bg-night px-4 py-2 font-mono text-[10px] uppercase tracking-wider text-faint transition-colors hover:border-accent hover:text-fg"
+            className="focus-ring inline-flex items-center gap-2 border border-line bg-night px-4 py-2 font-mono text-[12px]   text-faint transition-colors hover:border-accent hover:text-fg"
           >
             Back to top
             <ArrowUpRight className="h-3 w-3 -rotate-45" />

@@ -3,12 +3,13 @@ import PropTypes from "prop-types";
 import { motion } from "framer-motion";
 
 const COMMAND = "build portfolio --for latrell";
+const PROMPT = "latrell@portfolio:~/build$";
 
 function useRows(designLabels) {
   return useMemo(() => {
     const base = [
       { label: "content", value: "6 sections · 18 skills" },
-      { label: "type", value: "44 / 16 / 14 / 11" },
+      { label: "type", value: "12 / 15 / 17 / 26 / 44" },
       { label: "layout", value: "12-column shell · 1240px" },
       { label: "motion", value: "stagger 60ms · reduced-motion safe" },
       { label: "audit", value: "1 h1 · contrast pass" },
@@ -85,19 +86,28 @@ export default function Intro({ onReveal, onDone, hold = false, designLabels }) 
 
     t += 160 * speed;
 
+    // The bar tracks the work actually shown, so the log and the percentage
+    // never contradict each other: rows fill the first 80%, the handoff the last 20%.
+    const rowShare = 80 / rows.length;
     rows.forEach((_, index) => {
-      queue(() => setShown(index + 1), t);
+      queue(() => {
+        setShown(index + 1);
+        setProgress(Math.round((index + 1) * rowShare));
+      }, t);
       t += 150 * speed;
     });
 
     t += 100 * speed;
 
-    const steps = 18;
+    const steps = 6;
     for (let i = 1; i <= steps; i += 1) {
-      queue(() => setProgress(Math.round((i / steps) * 100)), t + i * 24 * speed);
+      queue(
+        () => setProgress(Math.round(80 + (i / steps) * 20)),
+        t + i * 40 * speed
+      );
     }
 
-    t += steps * 24 * speed + 240 * speed;
+    t += steps * 40 * speed + 240 * speed;
     queue(() => setLeaving(true), t);
 
     const onKey = (event) => {
@@ -124,7 +134,7 @@ export default function Intro({ onReveal, onDone, hold = false, designLabels }) 
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-night px-5"
+      className="scanlines fixed inset-0 z-[100] flex items-center justify-center bg-night px-5"
       initial={{ clipPath: "inset(0 0 0% 0)" }}
       animate={leaving && !hold ? { clipPath: "inset(0 0 100% 0)" } : {}}
       transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
@@ -132,27 +142,29 @@ export default function Intro({ onReveal, onDone, hold = false, designLabels }) 
       aria-hidden="true"
       data-swarm-skip
     >
-      <div className="w-full max-w-[600px]">
-        <div className="overflow-hidden border border-line bg-panel">
-          <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
-            <span className="h-2 w-2 rounded-full bg-line" />
-            <span className="h-2 w-2 rounded-full bg-line" />
-            <span className="h-2 w-2 rounded-full bg-accent/70" />
-            <span className="ml-2 font-mono text-[10px] tracking-[0.16em] text-faint">
-              build — latrell
-            </span>
-            <span className="ml-auto font-mono text-[10px] tracking-[0.12em] text-faint">
-              ESC
+      <div className="w-full max-w-[640px]">
+        <div className="relative overflow-hidden border border-line bg-panel shadow-2xl shadow-black/40">
+          <div className="flex items-center justify-between border-b border-line bg-panel2 px-4 py-2.5">
+            <span className="font-mono text-[12px] text-dim">{PROMPT}</span>
+            <span className="font-mono text-[12px] text-faint">
+              {progress >= 100 ? "done" : (
+                <>
+                  <span className="hidden sm:inline">esc to skip</span>
+                  <span className="sm:hidden">tap to skip</span>
+                </>
+              )}
             </span>
           </div>
 
-          <div className="px-5 py-5 font-mono text-[12.5px] leading-[1.85] sm:px-6">
+          <div className="relative px-5 py-5 font-mono text-[13px] leading-[1.85] sm:px-6">
             <p className="text-fg">
-              <span className="text-accent">❯ </span>
-              {typed}
-              {typed.length < COMMAND.length && (
-                <span className="ml-0.5 inline-block h-[13px] w-[7px] translate-y-[2px] animate-pulse bg-accent" />
-              )}
+              <span className="text-dim">{PROMPT} </span>
+              <span className="text-accent">{typed}</span>
+              <span
+                className={`ml-0.5 inline-block h-[13px] w-[7px] translate-y-[2px] bg-accent ${
+                  typed.length >= COMMAND.length ? "animate-pulse" : ""
+                }`}
+              />
             </p>
 
             <div className="mt-4 min-h-[122px] space-y-1.5">
@@ -170,7 +182,6 @@ export default function Intro({ onReveal, onDone, hold = false, designLabels }) 
                   <span className="max-w-[calc(100%-74px)] break-words text-dim">
                     {row.value}
                   </span>
-                  <span className="ml-auto text-accent">✓</span>
                 </motion.div>
               ))}
             </div>
@@ -178,19 +189,19 @@ export default function Intro({ onReveal, onDone, hold = false, designLabels }) 
             <div className="mt-4 flex items-center gap-3">
               <div className="h-px flex-1 bg-line">
                 <div
-                  className="h-px bg-accent transition-[width] duration-100 ease-linear"
+                  className="h-px bg-accent"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <span className="w-9 text-right text-[11px] text-faint">
+              <span className="w-10 text-right text-[12px] tabular-nums text-dim">
                 {progress}%
               </span>
             </div>
           </div>
         </div>
 
-        <p className="mt-4 text-center font-mono text-[10px] tracking-[0.2em] text-faint">
-          {progress < 100 ? "rendering" : "built · 2.6s"}
+        <p className="mt-3 text-center font-mono text-[12px] text-dim">
+          {progress < 100 ? "rendering" : "built in 2.6s"}
         </p>
       </div>
     </motion.div>

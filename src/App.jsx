@@ -17,15 +17,26 @@ const SWARM_KEY = "lm-swarm-ran";
 
 function Page() {
   return (
-    <div className="min-h-screen bg-night">
+    <div className="noise relative isolate min-h-screen bg-night">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+        <div className="guides h-full w-full" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="watermark pointer-events-none fixed -right-10 -top-6 h-[58vh] w-[58vh] mix-blend-screen"
+      />
+      <div
+        aria-hidden="true"
+        className="watermark-name pointer-events-none fixed bottom-8 left-10 h-[12vh] w-[58vh]"
+      />
       <a
-        href="#skills"
+        href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-line focus:bg-panel focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-fg"
       >
         Skip to content
       </a>
       <Nav />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Skills />
         <Practice />

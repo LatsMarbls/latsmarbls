@@ -9,14 +9,14 @@ export default function FooterColumns({ profile, nav, socials, version }) {
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-3">
             <img src="/LM.svg" alt="" className="h-6 w-auto" />
-            <span className="font-mono text-[10px] uppercase tracking-wider text-faint">
+            <span className="font-mono text-[12px]   text-faint">
               {profile.name}
             </span>
           </div>
-          <p className="font-mono text-[10px] uppercase tracking-wider text-faint">
+          <p className="font-mono text-[12px]   text-faint">
             © {new Date().getFullYear()} {profile.name} — {profile.role}
           </p>
-          <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-faint">
+          <p className="flex items-center gap-2 font-mono text-[12px]   text-faint">
             <a
               href={version.releaseUrl}
               target="_blank"
@@ -44,7 +44,7 @@ export default function FooterColumns({ profile, nav, socials, version }) {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="font-mono text-[10px] uppercase tracking-wider text-faint transition-colors hover:text-dim"
+              className="font-mono text-[12px]   text-faint transition-colors hover:text-dim"
             >
               {item.label}
             </a>
@@ -54,7 +54,7 @@ export default function FooterColumns({ profile, nav, socials, version }) {
         <div className="flex items-center gap-4">
           <a
             href="#top"
-            className="focus-ring inline-flex items-center gap-2 border border-line bg-night px-4 py-2 font-mono text-[10px] uppercase tracking-wider text-faint transition-colors hover:border-accent hover:text-fg"
+            className="focus-ring inline-flex items-center gap-2 border border-line bg-night px-4 py-2 font-mono text-[12px]   text-faint transition-colors hover:border-accent hover:text-fg"
           >
             Back to top
             <ArrowUpRight className="h-3 w-3 -rotate-45" />

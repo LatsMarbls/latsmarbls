@@ -14,10 +14,10 @@ export default function SkillsMatrix({ skillGroups, meta }) {
             className="border border-line bg-panel/30 p-5"
           >
             <div className="flex items-center justify-between gap-3">
-              <h3 className="font-mono text-[11px] uppercase tracking-label text-accent/80">
+              <h3 className="font-mono text-[12px]  tracking-label text-accent/80">
                 {group.category}
               </h3>
-              <span className="font-mono text-[10px] text-faint">
+              <span className="font-mono text-[12px] text-faint">
                 {String(group.items.length).padStart(2, "0")}
               </span>
             </div>
@@ -25,13 +25,13 @@ export default function SkillsMatrix({ skillGroups, meta }) {
               {group.items.map((item) => (
                 <span
                   key={item}
-                  className="bg-night px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-dim"
+                  className="bg-night px-2 py-1 font-mono text-[12px]   text-dim"
                 >
                   {item}
                 </span>
               ))}
             </div>
-            <p className="mt-4 text-[11px] leading-relaxed text-faint">{group.note}</p>
+            <p className="mt-4 text-[12px] leading-relaxed text-faint">{group.note}</p>
           </Reveal>
         ))}
       </div>

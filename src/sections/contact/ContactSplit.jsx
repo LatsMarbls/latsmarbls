@@ -31,7 +31,7 @@ export default function ContactSplit({ profile, socials }) {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href={`mailto:${profile.email}`}
-                className="focus-ring group inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-night transition-colors hover:bg-accentdim"
+                className="focus-ring group inline-flex min-h-[42px] items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[13px] text-night transition-colors hover:bg-accentdim"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Email me
@@ -39,7 +39,7 @@ export default function ContactSplit({ profile, socials }) {
               <span className="font-mono text-xs text-faint">{profile.email}</span>
             </div>
 
-            <p className="mt-8 flex items-center gap-2 font-mono text-[11px] text-faint">
+            <p className="mt-8 flex items-center gap-2 font-mono text-[12px] text-faint">
               <Dot />
               {profile.availability}
             </p>
@@ -62,7 +62,7 @@ export default function ContactSplit({ profile, socials }) {
                       <span className="text-[13px] text-dim transition-colors group-hover:text-fg">
                         {item.label}
                       </span>
-                      <span className="flex items-center gap-2 font-mono text-[11px] text-faint">
+                      <span className="flex items-center gap-2 font-mono text-[12px] text-faint">
                         {item.handle}
                         <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
                       </span>
@@ -73,7 +73,7 @@ export default function ContactSplit({ profile, socials }) {
             </div>
             <div className="mt-3 border border-line px-5 py-4">
               <p className="label">Based in</p>
-              <p className="mt-2 font-mono text-[11px] text-dim">{profile.location}</p>
+              <p className="mt-2 font-mono text-[12px] text-dim">{profile.location}</p>
             </div>
           </div>
         </div>

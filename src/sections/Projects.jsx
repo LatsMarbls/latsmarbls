@@ -1,5 +1,7 @@
+import { useState, useCallback } from "react";
 import { projects } from "../content/projects";
 import { useDesign } from "../designs/DesignContext";
+import ProjectModal from "../ui/ProjectModal";
 import ProjectsAlternating from "./projects/ProjectsAlternating";
 import ProjectsCompact from "./projects/ProjectsCompact";
 import ProjectsFeature from "./projects/ProjectsFeature";
@@ -25,7 +27,16 @@ const variants = [
 ];
 
 export default function Projects() {
+  const [active, setActive] = useState(null);
+  const handleOpen = useCallback((project) => setActive(project), []);
+  const handleClose = useCallback(() => setActive(null), []);
+
   const variant = useDesign("projects");
   const Variant = variants[variant % variants.length];
-  return <Variant projects={projects} meta={meta} />;
+  return (
+    <>
+      <Variant projects={projects} meta={meta} onSelect={handleOpen} />
+      <ProjectModal project={active} onClose={handleClose} />
+    </>
+  );
 }

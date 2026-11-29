@@ -16,10 +16,10 @@ export default function ExperienceLedger({ experience, education, meta }) {
             <div className="grid gap-4 lg:grid-cols-12">
               <div className="lg:col-span-3">
                 <h3 className="text-base tracking-tight text-fg">{job.company}</h3>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-dim">{job.role}</p>
-                <p className="mt-0.5 font-mono text-[10px] text-faint">{job.period}</p>
+                <p className="mt-1 font-mono text-[12px]   text-dim">{job.role}</p>
+                <p className="mt-0.5 font-mono text-[12px] text-faint">{job.period}</p>
                 {job.current ? (
-                  <span className="mt-2 inline-block border border-accent/40 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-accent">
+                  <span className="mt-2 inline-block border border-accent/40 px-1.5 py-0.5 font-mono text-[12px]   text-accent">
                     current
                   </span>
                 ) : null}
@@ -54,11 +54,11 @@ export default function ExperienceLedger({ experience, education, meta }) {
             <div key={item.degree} className="bg-night p-5">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="text-base tracking-tight text-fg">{item.degree}</h3>
-                <span className="font-mono text-[10px] text-faint">{item.period}</span>
+                <span className="font-mono text-[12px] text-faint">{item.period}</span>
               </div>
               <p className="mt-1 text-xs text-dim">{item.institution}</p>
-              <p className="mt-3 font-mono text-[11px] text-accent/80">{item.distinction}</p>
-              <p className="mt-3 text-[11px] leading-relaxed text-faint">
+              <p className="mt-3 font-mono text-[12px] text-accent/80">{item.distinction}</p>
+              <p className="mt-3 text-[12px] leading-relaxed text-faint">
                 {item.coursework.join(" · ")}
               </p>
             </div>

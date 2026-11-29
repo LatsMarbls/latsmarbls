@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --bg: #08090b;
-    --line: #1c2026;
-    --accent: #c9f25d;
-  }
+      --bg: #080a09;
+      --line: #1f2421;
+      --accent: #d97b50;
+    }
 
   * { -webkit-tap-highlight-color: transparent; }
 
@@ -20,22 +20,25 @@
   body {
     @apply bg-night font-sans text-fg antialiased;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01" 1;
   }
 
-  ::selection { background: var(--accent); color: #08090b; }
+  ::selection { background: var(--accent); color: #080a09; }
 
   h1, h2, h3, h4 { @apply font-display; text-wrap: balance; }
   p { text-wrap: pretty; }
   section { scroll-margin-top: 88px; }
 
+  code, kbd, samp, pre, .font-mono { font-variant-numeric: tabular-nums; }
+
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: #08090b; }
+  ::-webkit-scrollbar-track { background: #0c0f0d; }
   ::-webkit-scrollbar-thumb {
-    background: #23282f;
-    border: 2px solid #08090b;
-    border-radius: 999px;
+    background: #2a302b;
+    border: 2px solid #0c0f0d;
+    border-radius: 4px;
   }
-  ::-webkit-scrollbar-thumb:hover { background: #333a43; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a423c; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -48,7 +51,10 @@
 
 @layer components {
   .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-10; }
-  .label { @apply font-mono text-2xs uppercase tracking-label text-faint; }
+
+  /* Labels are read, not decorated: sentence case, 12px, no tracking. */
+  .label { @apply font-mono text-[12px] leading-none text-faint; }
+
   .hairline { @apply border-t border-line; }
 
   .link-underline { @apply relative inline-flex items-center gap-1.5 transition-colors duration-200; }
@@ -59,8 +65,30 @@
   .link-underline:hover::after { @apply origin-left scale-x-100; }
 
   .focus-ring {
-    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-night;
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-night;
   }
+
+  /* Active section, one rule per section: every nav variant speaks the same
+     state instead of each re-implementing scroll spies. */
+  :root[data-active-section="skills"] header a[href="#skills"],
+  :root[data-active-section="skills"] nav a[href="#skills"],
+  :root[data-active-section="practice"] header a[href="#practice"],
+  :root[data-active-section="practice"] nav a[href="#practice"],
+  :root[data-active-section="experience"] header a[href="#experience"],
+  :root[data-active-section="experience"] nav a[href="#experience"],
+  :root[data-active-section="education"] header a[href="#education"],
+  :root[data-active-section="education"] nav a[href="#education"],
+  :root[data-active-section="projects"] header a[href="#projects"],
+  :root[data-active-section="projects"] nav a[href="#projects"],
+  :root[data-active-section="contact"] header a[href="#contact"],
+  :root[data-active-section="contact"] nav a[href="#contact"] {
+    color: #f2f0ea;
+  }
+
+  a, button, [role="button"] { touch-action: manipulation; }
+
+  /* The tagline is the one pull-quote on the page; hang its opening mark. */
+  .pullquote { hanging-punctuation: first; text-indent: -0.35em; }
 }
 
 @layer utilities {
@@ -78,19 +106,68 @@
     }
   }
 
-  .blueprint {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-    background-size: 72px 72px;
+  /* A ruled margin, drawn with borders rather than a gradient wash. */
+  .ruled {
+    background-image: none;
+    background-color: transparent;
   }
 
+  /* The scaffold: 12 column rules + horizontal baseline bands, hard stops.
+     A drawing grid, not a wash — it gives the surface a plan without
+     competing with the content. */
+  .guides {
+    background-image:
+      repeating-linear-gradient(to right, rgba(242, 240, 234, 0.055) 0 1px, transparent 1px calc(100% / 12)),
+      repeating-linear-gradient(to bottom, rgba(242, 240, 234, 0.028) 0 1px, transparent 1px calc(100% / 12));
+  }
+
+  /* Section rhythm: one step up from the canvas, imperceptible as colour,
+     legible as structure. */
+  main > section:nth-child(even) {
+    background-color: #0b0e0c;
+  }
+
+  /* Film grain: kills the flat digital look at the texture layer. */
   .noise::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Brand monogram watermark: filled logo mark in the top-right. */
+  .watermark {
+    background-image: url("/Logo.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right top;
+    opacity: 0.035;
+  }
+
+  /* Signature watermark: full name as an outline, matching the open/hollow
+     feel of the top-right LM mark. Anchored left so it never crops. */
+  .watermark-name {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 180' overflow='visible'%3E%3Ctext x='20' y='55%25' text-anchor='start' dominant-baseline='middle' font-family='Instrument%20Sans,system-ui' font-weight='900' font-size='120' fill='none' stroke='%23F2F0EA' stroke-width='2.4' stroke-linejoin='round'%3ELatrell%20Marable%3C/text%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    opacity: 0.16;
+  }
+
+  /* CRT scanlines for the terminal intro — horizontal bands, not a gradient wash. */
+  .scanlines::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.12;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2px,
+      rgba(0, 0, 0, 0.35) 2px 4px
+    );
   }
 }
