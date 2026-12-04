@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
-import { Close, Document, Menu } from "../../ui/Icons";
+import { Document, Menu } from "../../ui/Icons";
 import { navItemShape, profileShape } from "../propTypes";
+import MobileMenu from "./MobileMenu";
 
 export default function NavPill({ nav, profile, resumeHref }) {
   const [open, setOpen] = useState(false);
@@ -49,48 +50,21 @@ export default function NavPill({ nav, profile, resumeHref }) {
 
         <button
           onClick={() => setOpen(true)}
-          className="focus-ring rounded-[4px] p-2 text-faint md:hidden"
+          className="focus-ring inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[4px] p-2 text-faint md:hidden"
           aria-label="Open menu"
         >
           <Menu />
         </button>
       </nav>
 
-      {open && (
-        <div className="fixed inset-0 z-50 bg-night/98  md:hidden">
-          <div className="flex h-[68px] items-center justify-between px-5">
-            <span className="font-mono text-[12px]   text-faint">
-              {profile.name}
-            </span>
-            <button
-              onClick={() => setOpen(false)}
-              className="focus-ring inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 text-faint"
-              aria-label="Close menu"
-            >
-              <Close />
-            </button>
-          </div>
-          <div className="flex flex-col gap-2 px-5 py-6">
-            {nav.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={() => setOpen(false)}
-                className="py-3 font-mono text-sm   text-faint transition-colors hover:text-accent"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href={resumeHref}
-              className="mt-4 inline-flex items-center justify-center gap-2 rounded-[4px] inline-flex min-h-[42px] items-center bg-accent px-4 py-3 font-mono text-[13px] text-night transition-colors hover:bg-accentdim"
-            >
-              <Document className="h-4 w-4" />
-              Resume
-            </a>
-          </div>
-        </div>
-      )}
+      <MobileMenu
+        open={open}
+        onClose={() => setOpen(false)}
+        nav={nav}
+        profile={profile}
+        resumeHref={resumeHref}
+        resumeAccent
+      />
     </header>
   );
 }

@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import { ArrowUpRight } from "../../ui/Icons";
 import { navItemShape, profileShape, socialShape, versionShape } from "../propTypes";
 
-export default function FooterCta({ profile, nav, socials, version }) {
+export default function FooterCta({ profile, nav, version }) {
   return (
     <footer className="border-t border-line bg-panel/30" data-build="footer">
       <div className="shell py-12 md:py-16">
@@ -57,7 +57,7 @@ export default function FooterCta({ profile, nav, socials, version }) {
           </div>
         </div>
 
-        <div className="mt-12 flex items-center justify-between border-t border-line pt-6">
+        <div className="mt-12 flex flex-col items-start gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <a href="#top" className="focus-ring flex items-center gap-3">
             <img src="/LM.svg" alt="" className="h-6 w-auto" />
             <span className="font-mono text-[12px]   text-faint">
@@ -66,7 +66,7 @@ export default function FooterCta({ profile, nav, socials, version }) {
           </a>
           <a
             href="#top"
-            className="focus-ring inline-flex items-center gap-2 border border-line bg-night px-4 py-2 font-mono text-[12px]   text-faint transition-colors hover:border-accent hover:text-fg"
+            className="focus-ring inline-flex w-full items-center justify-center gap-2 border border-line bg-night px-4 py-2 font-mono text-[12px]   text-faint transition-colors hover:border-accent hover:text-fg sm:w-auto"
           >
             Back to top
             <ArrowUpRight className="h-3 w-3 -rotate-45" />

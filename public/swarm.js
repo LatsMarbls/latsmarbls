@@ -1551,6 +1551,21 @@
 .hud-unhide{all:unset;position:absolute;left:50%;bottom:16px;transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:6px 12px;background:rgba(30,30,30,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#cfcfcf;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.07);font:500 11px/1 Inter,system-ui,-apple-system,sans-serif;cursor:pointer;transition:opacity .3s ease,transform .3s ease,background .15s,color .15s;z-index:6;user-select:none;box-sizing:border-box}
 .hud-unhide:hover{background:#3a3a3a;color:#fff}
 .hud-unhide.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+@media (max-width:720px){
+  .hud{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:auto;max-width:none;box-sizing:border-box;transform:translateY(18px);flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 12px;white-space:normal;border-radius:14px}
+  .hud.on{transform:translateY(0)}
+  .hud.hidden{transform:translateY(24px)!important}
+  .hud .dots{padding-left:0;flex:0 0 auto}
+  .hud .dots i{width:20px;height:20px;font-size:9px;line-height:16px}
+  .hud .txt{flex:1 1 140px;min-width:0;font-size:12px;line-height:1.35;white-space:normal}
+  .hud .status{white-space:normal}
+  .hud .bar{flex:1 1 100%;width:auto;height:3px}
+  .hud .wait{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:8px;padding:8px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.12);text-align:center}
+  .hud .wait span{font-size:11px;line-height:1.4;white-space:normal}
+  .hud .wait button{width:100%;min-height:44px;padding:0 14px;text-align:center}
+  .hud-unhide{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:auto;box-sizing:border-box;text-align:center;transform:translateY(14px)}
+  .hud-unhide.visible{transform:translateY(0)}
+}
 `;
 
   // -------------------------------------------------------------------- env

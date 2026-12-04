@@ -2,10 +2,10 @@ import PropTypes from "prop-types";
 import { ArrowUpRight } from "../../ui/Icons";
 import { navItemShape, profileShape, socialShape, versionShape } from "../propTypes";
 
-export default function FooterBar({ profile, nav, socials, version }) {
+export default function FooterBar({ profile, nav, version }) {
   return (
     <footer className="border-t border-line bg-panel/30" data-build="footer">
-      <div className="shell flex h-[68px] flex-col items-center justify-between gap-3 py-3 sm:flex-row sm:gap-6">
+      <div className="shell flex min-h-[68px] flex-col items-center justify-between gap-4 py-5 sm:flex-row sm:gap-6 sm:py-3">
         <a href="#top" className="focus-ring flex items-center gap-3">
           <img src="/LM.svg" alt="" className="h-6 w-auto" />
           <span className="hidden font-mono text-[12px]   text-faint sm:inline">

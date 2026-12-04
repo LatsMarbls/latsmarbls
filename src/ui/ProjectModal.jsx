@@ -39,11 +39,12 @@ export default function ProjectModal({ project, onClose }) {
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
     };
+    const previousOverflow = document.body.style.overflow;
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [project, onClose, slides.length]);
 
@@ -79,7 +80,7 @@ export default function ProjectModal({ project, onClose }) {
     <AnimatePresence>
       <motion.div
         key="overlay"
-        className="fixed inset-0 z-[200] flex items-center justify-center bg-night/50 p-4 backdrop-blur-xl"
+        className="fixed inset-0 z-[200] flex items-stretch justify-center bg-night/50 p-0 backdrop-blur-xl md:items-center md:p-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -87,13 +88,20 @@ export default function ProjectModal({ project, onClose }) {
       >
         <motion.div
           key="panel"
-          className="relative grid h-[85vh] max-h-[900px] w-[98vw] max-w-[1600px] grid-cols-[1.75fr_minmax(300px,1fr)] grid-rows-1 overflow-hidden border border-line bg-panel shadow-2xl"
+          className="relative grid h-screen h-[100dvh] w-full grid-rows-[minmax(0,2fr)_minmax(0,3fr)] overflow-hidden bg-panel shadow-2xl md:h-[85vh] md:max-h-[900px] md:w-[98vw] md:max-w-[1600px] md:grid-cols-[1.75fr_minmax(300px,1fr)] md:grid-rows-1 md:border md:border-line"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           onClick={(e) => e.stopPropagation()}
         >
           <div className="relative min-h-0 overflow-hidden bg-night">
+            <button
+              onClick={onClose}
+              className="focus-ring absolute right-3 top-3 z-20 inline-flex h-11 w-11 items-center justify-center border border-line bg-panel/90 text-dim transition-colors hover:border-dim hover:text-fg md:hidden"
+              aria-label="Close"
+            >
+              <X className="h-4 w-4" />
+            </button>
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.img
                 key={index}
@@ -117,14 +125,14 @@ export default function ProjectModal({ project, onClose }) {
               <>
                 <button
                   onClick={prev}
-                  className="focus-ring absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-line bg-panel/90 text-fg transition-colors hover:border-dim"
+                  className="focus-ring absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-line bg-panel/90 text-fg transition-colors hover:border-dim"
                   aria-label="Previous image"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>
                 <button
                   onClick={next}
-                  className="focus-ring absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-line bg-panel/90 text-fg transition-colors hover:border-dim"
+                  className="focus-ring absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-line bg-panel/90 text-fg transition-colors hover:border-dim"
                   aria-label="Next image"
                 >
                   <ArrowRight className="h-4 w-4" />
@@ -133,7 +141,7 @@ export default function ProjectModal({ project, onClose }) {
             )}
           </div>
 
-          <div className="flex min-h-0 flex-col border-l border-line">
+          <div className="flex min-h-0 flex-col border-t border-line md:border-l md:border-t-0">
             <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 md:px-6 md:py-5">
               <div>
                 <h2 className="text-lg leading-tight text-fg md:text-xl">
@@ -143,7 +151,7 @@ export default function ProjectModal({ project, onClose }) {
               </div>
               <button
                 onClick={onClose}
-                className="focus-ring inline-flex h-9 w-9 shrink-0 items-center justify-center border border-line text-dim transition-colors hover:border-dim hover:text-fg"
+                className="focus-ring hidden h-9 w-9 shrink-0 items-center justify-center border border-line text-dim transition-colors hover:border-dim hover:text-fg md:inline-flex"
                 aria-label="Close"
               >
                 <X className="h-4 w-4" />
@@ -196,7 +204,7 @@ export default function ProjectModal({ project, onClose }) {
               </AnimatePresence>
             </div>
 
-            <div className="border-t border-line px-5 py-4 md:px-6">
+            <div className="border-t border-line px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 md:px-6 md:pb-4">
               <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={project.repo}
@@ -229,11 +237,15 @@ export default function ProjectModal({ project, onClose }) {
                         setDirection(i > index ? 1 : -1);
                         setIndex(i);
                       }}
-                      className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                        i === index ? "bg-accent" : "bg-fg/30"
-                      }`}
+                      className="flex h-6 w-6 items-center justify-center"
                       aria-label={`Go to slide ${i + 1}`}
-                    />
+                    >
+                      <span
+                        className={`block h-1.5 w-1.5 rounded-full transition-colors ${
+                          i === index ? "bg-accent" : "bg-fg/30"
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
               )}

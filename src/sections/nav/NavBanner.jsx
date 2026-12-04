@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
-import { Close, Document, Menu } from "../../ui/Icons";
+import { Document, Menu } from "../../ui/Icons";
 import { navItemShape, profileShape } from "../propTypes";
+import MobileMenu from "./MobileMenu";
 
 export default function NavBanner({ nav, profile, resumeHref }) {
   const [open, setOpen] = useState(false);
@@ -60,41 +61,13 @@ export default function NavBanner({ nav, profile, resumeHref }) {
         </div>
       </div>
 
-      {open && (
-        <div className="fixed inset-0 z-50 bg-night/98  md:hidden">
-          <div className="shell flex h-[68px] items-center justify-between">
-            <span className="font-mono text-[12px]   text-faint">
-              {profile.name}
-            </span>
-            <button
-              onClick={() => setOpen(false)}
-              className="focus-ring inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 text-faint"
-              aria-label="Close menu"
-            >
-              <Close />
-            </button>
-          </div>
-          <div className="shell flex flex-col gap-2 py-6">
-            {nav.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={() => setOpen(false)}
-                className="py-3 font-mono text-sm   text-faint transition-colors hover:text-accent"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href={resumeHref}
-              className="mt-4 inline-flex items-center justify-center gap-2 border border-line px-4 py-3 font-mono text-[12px]   text-dim transition-colors hover:border-dim hover:text-fg"
-            >
-              <Document className="h-4 w-4" />
-              Resume
-            </a>
-          </div>
-        </div>
-      )}
+      <MobileMenu
+        open={open}
+        onClose={() => setOpen(false)}
+        nav={nav}
+        profile={profile}
+        resumeHref={resumeHref}
+      />
     </header>
   );
 }
