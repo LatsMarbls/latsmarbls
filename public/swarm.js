@@ -1532,8 +1532,9 @@
 .hud .sep{width:1px;height:12px;background:#444}
 .hud .bar{width:64px;height:3px;border-radius:2px;background:#3a3a3a;overflow:hidden}
 .hud .bar i{display:block;height:100%;width:0;background:#D97B50;transition:width .35s ease}
-.hud button{all:unset;cursor:pointer;padding:7px 10px;border-radius:8px;background:#2c2c2c;color:#fff;font:500 12px/1 Inter,system-ui,-apple-system,sans-serif;transition:background .15s}
+.hud button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:0;max-width:100%;cursor:pointer;padding:7px 10px;border-radius:8px;background:#2c2c2c;color:#fff;font:500 12px/1 Inter,system-ui,-apple-system,sans-serif;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s}
 .hud button:hover{background:#3a3a3a}
+.hud button:focus-visible,.hud-unhide:focus-visible{outline:2px solid #F2F0EA;outline-offset:2px}
 .hud button.pri{background:#D97B50}
 .hud button.pri:hover{background:#e08a65}
 .hud button.on{background:rgba(217,123,80,.22);color:#f2c6b3}
@@ -1552,17 +1553,23 @@
 .hud-unhide:hover{background:#3a3a3a;color:#fff}
 .hud-unhide.visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 @media (max-width:720px){
-  .hud{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:auto;max-width:none;box-sizing:border-box;transform:translateY(18px);flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 12px;white-space:normal;border-radius:14px}
+  .hud{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:auto;max-width:none;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:0;transform:translateY(18px);padding:12px 14px;white-space:normal;border-radius:18px;background:linear-gradient(180deg,rgba(38,38,38,.98),rgba(24,24,24,.98));box-shadow:0 -8px 30px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
   .hud.on{transform:translateY(0)}
   .hud.hidden{transform:translateY(24px)!important}
-  .hud .dots{padding-left:0;flex:0 0 auto}
-  .hud .dots i{width:20px;height:20px;font-size:9px;line-height:16px}
-  .hud .txt{flex:1 1 140px;min-width:0;font-size:12px;line-height:1.35;white-space:normal}
-  .hud .status{white-space:normal}
-  .hud .bar{flex:1 1 100%;width:auto;height:3px}
-  .hud .wait{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:8px;padding:8px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.12);text-align:center}
-  .hud .wait span{font-size:11px;line-height:1.4;white-space:normal}
-  .hud .wait button{width:100%;min-height:44px;padding:0 14px;text-align:center}
+  .hud .dots{grid-column:1;grid-row:1;padding-left:0;flex:0 0 auto;align-self:center}
+  .hud .dots i{width:22px;height:22px;margin-left:-6px;font-size:9px;line-height:18px;border-width:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+  .hud .dots i:first-child{margin-left:0}
+  .hud .txt{grid-column:2;grid-row:1;min-width:0;font-size:12px;line-height:1.35;white-space:normal}
+  .hud .status{display:block;white-space:normal;color:#d5d5d5}
+  .hud .status b{color:#fff;font-weight:700}
+  .hud .sep{display:inline-block;width:3px;height:3px;margin:0 6px;border-radius:50%;background:#626762;vertical-align:middle}
+  .hud .bar{grid-column:1/-1;grid-row:2;width:100%;height:4px;margin-top:10px;border-radius:999px;background:#343434}
+  .hud .bar i{border-radius:inherit;background:linear-gradient(90deg,#c86d47,#e58a60);box-shadow:0 0 10px rgba(217,123,80,.28)}
+  .hud .wait{grid-column:1/-1;grid-row:3;display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:12px;padding:12px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.09);text-align:left}
+  .hud .wait span{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.4;white-space:normal;color:#9aa0a8}
+  .hud .wait span::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#D97B50;animation:hudpulse 1.6s ease-in-out infinite}
+  .hud .wait button{width:100%;min-height:46px;padding:0 16px;border-radius:12px;font-size:13px;font-weight:700;letter-spacing:.01em;text-align:center;box-shadow:0 6px 18px rgba(217,123,80,.22)}
+  .hud .wait button:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(217,123,80,.2)}
   .hud-unhide{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:auto;box-sizing:border-box;text-align:center;transform:translateY(14px)}
   .hud-unhide.visible{transform:translateY(0)}
 }
