@@ -36,7 +36,7 @@ export const skillGroups = [
   },
   {
     category: "Frontend",
-    items: ["React.js", "Tailwind CSS"],
+    items: ["React.js", "Next.js", "Vue.js", "Nuxt", "Tailwind CSS"],
     note: "Enough to ship and debug the interface myself.",
   },
 ];

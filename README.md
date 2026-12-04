@@ -10,6 +10,9 @@ I build web apps in PHP & Laravel, then I argue with them about permissions, tes
 [![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 [![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
 [![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![Vue](https://img.shields.io/badge/Vue-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![Nuxt](https://img.shields.io/badge/Nuxt-00DC82?style=flat-square&logo=nuxtdotjs&logoColor=white)](https://nuxt.com)
 [![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
 </div>
@@ -21,7 +24,7 @@ I build web apps in PHP & Laravel, then I argue with them about permissions, tes
 - 🔍 **I review code** for risk, correctness and "are you sure this won't explode on Monday?"
 - 🤖 **I use AI tools**, but I keep them on a leash: define scope, verify output, never blindly ship.
 - 🖥️ **I handle the server layer too** — configs, deployments, services, environment fires.
-- ⚛️ **I can do frontend when needed** — React + Tailwind, enough to ship and debug the UI myself.
+- ⚛️ **I can do frontend when needed** — React, Next.js, Vue, Nuxt + Tailwind, enough to ship and debug the UI myself.
 
 ## Where I live
 
@@ -44,7 +47,8 @@ The stuff I reach for when I want to sleep soundly after a deploy:
 
 I don't live here, but I visit often enough to be dangerous:
 
-- **React.js** — for interfaces that need more than Blade templates.
+- **React.js & Next.js** — for interfaces that need more than Blade templates.
+- **Vue.js & Nuxt** — for reactive, component-driven frontends.
 - **Tailwind CSS** — for making things look decent without writing CSS all day.
 
 ## Let's talk

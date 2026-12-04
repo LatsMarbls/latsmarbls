@@ -4,8 +4,8 @@ export const projects = [
     index: "01",
     title: "Omnichannel",
     summary:
-      "Customer communication platform that unifies messaging channels into one inbox and dashboard, with an AI assistant people can ask about products, orders, or anything else.",
-    highlights: ["Unified inbox", "Multi-channel routing", "AI inquiry assistant", "Real-time messaging"],
+      "Customer communication platform that unifies messaging channels into one inbox and dashboard, with an AI chatbot people can ask about products, orders, or anything else.",
+    highlights: ["Unified inbox", "Multi-channel routing", "AI chatbot", "Real-time messaging"],
     stack: ["Nuxt", "Vue", "TypeScript", "Tailwind", "Drizzle ORM", "Cloudflare Workers", "D1"],
     repo: "https://github.com/latsmarbls/mern-auth",
     live: "https://login-auth-by4k.vercel.app",
@@ -26,7 +26,7 @@ export const projects = [
     summary:
       "Human resource information system for employee records, attendance tracking, leave requests and payroll workflows.",
     highlights: ["Employee records", "Attendance tracking", "Leave requests", "Payroll workflows"],
-    stack: ["Laravel", "Inertia", "Vue", "Tailwind", "SQLite"],
+    stack: ["Laravel", "Inertia", "Vue", "Tailwind", "MySQL"],
     repo: "https://github.com/LatsMarbls/HRIS",
     live: null,
     image: "/hris-dashboard.png",
