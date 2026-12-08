@@ -72,6 +72,8 @@ function generateSelection(overrides = {}) {
   return selection;
 }
 
+export { parseQueryOverride, generateSelection };
+
 export function getDesignSelection() {
   if (typeof window === "undefined") {
     return generateSelection();

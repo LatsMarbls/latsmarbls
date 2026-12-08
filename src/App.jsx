@@ -1,6 +1,13 @@
-import { useCallback, useState } from "react";
-import { getDesignLabels, getDesignSelection } from "./designs/selection";
+import { useCallback, useEffect, useState } from "react";
 import { DesignProvider } from "./designs/DesignContext";
+import { getDesignLabels, generateSelection, parseQueryOverride } from "./designs/selection";
+import {
+  AI_CACHE_KEY,
+  contentHash,
+  fetchGeneratedSelection,
+  getContentSummary,
+  readCachedSelection,
+} from "./designs/remoteSelection";
 import Contact from "./sections/Contact";
 import Experience from "./sections/Experience";
 import Footer from "./sections/Footer";
@@ -57,45 +64,110 @@ export default function App() {
 
   const forceIntro = params.has("intro");
   const forceBuild = params.has("build");
-
-  if (forceIntro) {
-    window.sessionStorage.removeItem(STORAGE_KEY);
-    window.sessionStorage.removeItem(SWARM_KEY);
-  }
+  const isShuffle = params.get("design") === "shuffle" || params.get("design") === "reset";
 
   const introDoneInitial =
     forceBuild ||
-    (!forceIntro && window.sessionStorage.getItem(STORAGE_KEY) === "1");
+    (!forceIntro && typeof window !== "undefined" && window.sessionStorage.getItem(STORAGE_KEY) === "1");
+
   const [introDone, setIntroDone] = useState(() => introDoneInitial);
-  const [started, setStarted] = useState(() => forceBuild || introDoneInitial);
+  const [selection, setSelection] = useState(null);
+  const [selectionReady, setSelectionReady] = useState(false);
+  const [started, setStarted] = useState(false);
   const [build, setBuild] = useState(forceBuild);
   const [swarmReady, setSwarmReady] = useState(false);
+  const [fallbackSelection] = useState(() => generateSelection());
 
-  const [selection] = useState(() => getDesignSelection());
-  const designLabels = getDesignLabels(selection);
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadSelection() {
+      const overrides = parseQueryOverride();
+      if (overrides) {
+        const selected = generateSelection(overrides);
+        if (!cancelled) {
+          setSelection(selected);
+          setSelectionReady(true);
+        }
+        return;
+      }
+
+      const summary = getContentSummary();
+      const hash = contentHash(summary);
+
+      if (isShuffle) {
+        try {
+          localStorage.removeItem(AI_CACHE_KEY);
+        } catch {
+          // Ignore storage errors.
+        }
+      } else {
+        const cached = readCachedSelection(hash);
+        if (cached) {
+          if (!cancelled) {
+            setSelection(cached);
+            setSelectionReady(true);
+          }
+          return;
+        }
+      }
+
+      const generated = await fetchGeneratedSelection(summary, hash);
+      const selected = generated || generateSelection();
+
+      if (!cancelled) {
+        setSelection(selected);
+        setSelectionReady(true);
+      }
+    }
+
+    loadSelection();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [forceIntro, forceBuild, isShuffle]);
+
+  useEffect(() => {
+    if (selectionReady && (introDone || forceBuild)) {
+      setStarted(true);
+      if (forceBuild || (typeof window !== "undefined" && !window.sessionStorage.getItem(SWARM_KEY))) {
+        setBuild(true);
+      }
+    }
+  }, [selectionReady, introDone, forceBuild]);
 
   const handleReveal = useCallback(() => {
     setStarted(true);
     setBuild(true);
   }, []);
-  const handleIntroDone = useCallback(() => setIntroDone(true), []);
+
+  const handleIntroDone = useCallback(() => {
+    if (typeof window !== "undefined") {
+      window.sessionStorage.setItem(STORAGE_KEY, "1");
+    }
+    setIntroDone(true);
+  }, []);
+
   const handleBuildDone = useCallback(() => setBuild(false), []);
   const handleSwarmReady = useCallback(() => setSwarmReady(true), []);
 
+  const selectionLabels = selection ? getDesignLabels(selection) : null;
+
   return (
     <>
-      {started && (
+      {started && selection && (
         <DesignProvider initialSelection={selection}>
           <Page />
         </DesignProvider>
       )}
-      {build && (
+      {build && started && (
         <SwarmRebuild onDone={handleBuildDone} onReady={handleSwarmReady} />
       )}
-      {!introDone && (
+      {(!introDone || !selectionReady) && (
         <Intro
-          designLabels={designLabels}
-          hold={!swarmReady}
+          designLabels={selectionLabels || getDesignLabels(fallbackSelection)}
+          hold={!swarmReady || !selectionReady}
           onReveal={handleReveal}
           onDone={handleIntroDone}
         />
