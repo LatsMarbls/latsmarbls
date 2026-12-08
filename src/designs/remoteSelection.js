@@ -58,40 +58,48 @@ export function contentHash(summary) {
   return hashString(JSON.stringify(summary));
 }
 
-export function isValidGeneratedSelection(selection) {
-  if (!selection || typeof selection !== "object") return false;
-  return DESIGN_SECTIONS.every((section) => {
-    const value = selection[section];
-    const count = VARIANT_COUNTS[section] || 1;
-    return Number.isInteger(value) && value >= 0 && value < count;
-  });
+function isNonEmptyString(value) {
+  return typeof value === "string" && value.trim().length > 0;
 }
 
-export function readCachedSelection(hash) {
+export function isValidPlan(plan) {
+  if (!plan || typeof plan !== "object") return false;
+  if (!plan.hero || typeof plan.hero !== "object") return false;
+  if (!isNonEmptyString(plan.hero.title)) return false;
+  if (!isNonEmptyString(plan.hero.subtitle)) return false;
+  if (plan.about !== undefined && typeof plan.about !== "string") return false;
+  if (!plan.skills || typeof plan.skills !== "object") return false;
+  if (!plan.projects || typeof plan.projects !== "object") return false;
+  if (!plan.experience || typeof plan.experience !== "object") return false;
+  if (!plan.contact || typeof plan.contact !== "object") return false;
+  return true;
+}
+
+export function readCachedPlan(hash) {
   try {
     const raw = localStorage.getItem(AI_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || parsed.hash !== hash) return null;
-    if (!isValidGeneratedSelection(parsed.selection)) return null;
-    return parsed.selection;
+    if (!isValidPlan(parsed.plan)) return null;
+    return parsed.plan;
   } catch {
     return null;
   }
 }
 
-export function writeCachedSelection(hash, selection) {
+export function writeCachedPlan(hash, plan) {
   try {
     localStorage.setItem(
       AI_CACHE_KEY,
-      JSON.stringify({ hash, selection, createdAt: Date.now() })
+      JSON.stringify({ hash, plan, createdAt: Date.now() })
     );
   } catch {
     // Ignore storage errors.
   }
 }
 
-export async function fetchGeneratedSelection(content, hash, { timeout = 9000 } = {}) {
+export async function fetchGeneratedPlan(content, hash, { timeout = 12000 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
 
@@ -99,20 +107,28 @@ export async function fetchGeneratedSelection(content, hash, { timeout = 9000 } 
     const response = await fetch("/api/generate-design", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content, counts: VARIANT_COUNTS }),
+      body: JSON.stringify({ content }),
       signal: controller.signal,
     });
 
     if (!response.ok) return null;
 
     const data = await response.json();
-    if (!isValidGeneratedSelection(data?.selection)) return null;
+    if (!isValidPlan(data?.plan)) return null;
 
-    writeCachedSelection(hash, data.selection);
-    return data.selection;
+    writeCachedPlan(hash, data.plan);
+    return data.plan;
   } catch {
     return null;
   } finally {
     clearTimeout(timer);
   }
+}
+
+// Backwards-compatible aliases for the previous variant-plan flow.
+export const readCachedSelection = readCachedPlan;
+export const writeCachedSelection = writeCachedPlan;
+export const fetchGeneratedSelection = fetchGeneratedPlan;
+export function isValidGeneratedSelection(plan) {
+  return isValidPlan(plan);
 }

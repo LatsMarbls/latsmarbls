@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { DesignProvider } from "./designs/DesignContext";
 import { getDesignLabels, generateSelection, parseQueryOverride } from "./designs/selection";
+import GeneratedPage from "./ui/GeneratedPage";
 import {
   AI_CACHE_KEY,
   contentHash,
-  fetchGeneratedSelection,
+  fetchGeneratedPlan,
   getContentSummary,
-  readCachedSelection,
+  readCachedPlan,
 } from "./designs/remoteSelection";
 import Contact from "./sections/Contact";
 import Experience from "./sections/Experience";
@@ -71,6 +72,7 @@ export default function App() {
     (!forceIntro && typeof window !== "undefined" && window.sessionStorage.getItem(STORAGE_KEY) === "1");
 
   const [introDone, setIntroDone] = useState(() => introDoneInitial);
+  const [generatedPlan, setGeneratedPlan] = useState(null);
   const [selection, setSelection] = useState(null);
   const [selectionReady, setSelectionReady] = useState(false);
   const [started, setStarted] = useState(false);
@@ -102,21 +104,23 @@ export default function App() {
           // Ignore storage errors.
         }
       } else {
-        const cached = readCachedSelection(hash);
+        const cached = readCachedPlan(hash);
         if (cached) {
           if (!cancelled) {
-            setSelection(cached);
+            setGeneratedPlan(cached);
             setSelectionReady(true);
           }
           return;
         }
       }
 
-      const generated = await fetchGeneratedSelection(summary, hash);
-      const selected = generated || generateSelection();
-
+      const generated = await fetchGeneratedPlan(summary, hash);
       if (!cancelled) {
-        setSelection(selected);
+        if (generated) {
+          setGeneratedPlan(generated);
+        } else {
+          setSelection(generateSelection());
+        }
         setSelectionReady(true);
       }
     }
@@ -156,11 +160,16 @@ export default function App() {
 
   return (
     <>
-      {started && selection && (
+      {started && generatedPlan ? (
+        <DesignProvider initialSelection={fallbackSelection}>
+          <GeneratedPage plan={generatedPlan} />
+        </DesignProvider>
+      ) : null}
+      {started && !generatedPlan && selection ? (
         <DesignProvider initialSelection={selection}>
           <Page />
         </DesignProvider>
-      )}
+      ) : null}
       {build && started && (
         <SwarmRebuild onDone={handleBuildDone} onReady={handleSwarmReady} />
       )}
